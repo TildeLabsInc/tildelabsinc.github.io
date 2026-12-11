@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Charlottetown Hourly Forecast</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; font-family: Montserrat, Arial, sans-serif; }
+    .widget { width: min(100%, 400px); margin: 0 auto; }
+    #hourly_forecast { height: 215px; margin-top: 10px; overflow: hidden; padding-top: 20px; background: #fcf8ff55; }
+    #hourly_forecast .header { height: 25px; background: #98a2bb; }
+    #hourly_forecast h2 { margin: 0; color: #fff; font-size: 16px; font-weight: bold; line-height: 25px; text-align: center; }
+    .chart-area { position: relative; width: 100%; height: 170px; }
+    .status { min-height: 18px; margin: 4px 12px; color: #666; font-size: 11px; }
+    .attribution { margin: 4px 12px; color: #666; font-size: 10px; }
+    .attribution a { color: inherit; }
+  </style>
+  <link rel="stylesheet" href="../weather.css?v=18">
+</head>
+<body>
+  <main class="widget forecast-widget">
+    <section id="hourly_forecast" aria-label="Hourly forecast for Charlottetown">
+      <div class="header"><h2>HOURLY FORECAST</h2></div>
+      <div class="chart-area">
+        <canvas id="hourlyForecastChart" aria-label="Hourly temperature and precipitation probability"></canvas>
+      </div>
+    </section>
+    <p class="status" role="status" aria-live="polite"></p>
+    <p class="attribution">Weather data by <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0)</p>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.min.js"></script>
+  <script src="../weather.js?v=6"></script>
+</body>
+</html>
